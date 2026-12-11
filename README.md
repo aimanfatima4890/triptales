@@ -8,18 +8,16 @@ SE-385 Web Frameworks semester project. Explore tourist destinations in Pakistan
 
 | | |
 | --- | --- |
-| Front end (Vercel) | _add link after deployment_ |
-| API (Render) | _add link after deployment_ |
-| GitHub | _add repo link_ |
+| Front end | https://triptales-k2lo.vercel.app |
+| API | https://triptales-khaki.vercel.app |
+| GitHub | https://github.com/aimanfatima4890/triptales |
 
-**Demo logins** (created by `npm run seed`)
+**Demo logins**
 
 | Role | Email | Password |
 | --- | --- | --- |
 | User | user@triptales.com | User@123 |
 | Admin | admin@triptales.com | Admin@123 |
-
-> Render's free server sleeps when idle. Open the API link a minute before a demo.
 
 ## Tech stack
 
@@ -31,9 +29,8 @@ React (Vite) · React Router · Axios · Context API · Node.js · Express · Mo
 triptales/
 ├── client/                 React app (Vite)
 │   └── src/ components · pages · context · hooks · services · styles
-├── server/                 Express API
-│   └── config · models · controllers · routes · middleware · seed
-└── docs/                   TEAM_TASKS.md, ISSUES.md
+└── server/                 Express API
+    └── config · models · controllers · routes · middleware · seed
 ```
 
 ## Run locally
@@ -74,16 +71,9 @@ Collections: `users`, `categories`, `destinations`, `trips`, `favorites` (relati
 
 ## Deployment
 
-1. **Atlas:** cluster, DB user, Network Access `0.0.0.0/0`, copy the connection string.
-2. **Render (API):** New → Web Service → connect repo → Root Directory `server` → Build `npm install` → Start `npm start` → env vars `MONGO_URI`, `JWT_SECRET`, `CLIENT_URL` (your Vercel URL, no trailing slash). Run `npm run seed` once locally with the Atlas `MONGO_URI` in `.env`.
-3. **Vercel (client):** Add New → Project → import repo → Root Directory `client` → Framework Vite → env var `VITE_API_URL` = `https://your-api.onrender.com/api`. `client/vercel.json` makes page refresh work.
-4. Test: register, log in as user and admin, try every feature on the live site and on a phone.
+1. **MongoDB Atlas:** free M0 cluster, database user, Network Access `0.0.0.0/0`. `npm run seed` was run once with the Atlas `MONGO_URI` to add the categories, destinations and demo accounts.
+2. **API on Vercel:** project with Root Directory `server` (Express preset). Environment variables: `MONGO_URI`, `JWT_SECRET`, `CLIENT_URL` (the front-end URL, no trailing slash). We used Vercel instead of Render because Render required a credit card for its free tier.
+3. **Front end on Vercel:** project with Root Directory `client` (Vite preset). Environment variable: `VITE_API_URL` = `https://triptales-khaki.vercel.app/api`. `client/vercel.json` makes page refresh work.
+4. Every push to `main` redeploys both projects automatically.
 
 Never commit `.env`.
-
-## Git workflow
-
-- One branch per issue (`feature/…`), never commit to `main`.
-- Open a pull request with `Closes #N`; a teammate reviews, comments and approves; then merge.
-- Clear commit messages ("Add trip planner form", not "update").
-- See `docs/TEAM_TASKS.md` for who does what and `docs/ISSUES.md` for all issues.
