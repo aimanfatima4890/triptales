@@ -52,7 +52,7 @@ export default function Register() {
         <Alert message={serverError} />
         <FormField label="Full name" name="name" autoComplete="name" value={values.name} onChange={handleChange} error={errors.name} />
         <FormField label="Email" name="email" type="email" autoComplete="email" value={values.email} onChange={handleChange} error={errors.email} />
-        <FormField label="Password" name="password" type="password" autoComplete="new-password" value={values.password} onChange={handleChange} error={errors.password} hint="hint="At least 8 characters, including a symbol" />
+        <FormField label="Password" name="password" type="password" autoComplete="new-password" value={values.password} onChange={handleChange} error={errors.password} hint=At least 8 characters, including a symbol" />
         <FormField label="Confirm password" name="confirm" type="password" autoComplete="new-password" value={values.confirm} onChange={handleChange} error={errors.confirm} />
         <button type="submit" className="btn btn-primary btn-block" disabled={submitting}>{submitting ? 'Creating account…' : 'Sign up'}</button>
         <p className="auth-switch">Already registered? <Link to="/login">Log in</Link></p>
