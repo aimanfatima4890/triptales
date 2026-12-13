@@ -1,6 +1,0 @@
-PORT=5000
-MONGO_URI=mongodb+srv://triptales_admin:Aa12345@cluster0.a0rzaxp.mongodb.net/triptales
-JWT_SECRET=ihedbduwdbuwqbcdyqowhwid
-CLIENT_URL=http://localhost:5173
-
-triptales-k2lo.vercel.app
